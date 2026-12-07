@@ -22,8 +22,8 @@ users 1 ──< tickets >── 1 schedules >── 1 routes
 | Tabel       | Kolom Penting                                                                                          |
 |-------------|--------------------------------------------------------------------------------------------------------|
 | `users`     | id, name, email, password, role (`admin`/`user`)                                                       |
-| `routes`    | id, origin, destination                                                                                |
-| `schedules` | id, route_id (FK), departure_time, price, total_seats, available_seats                                 |
+| `routes`    | id, origin, destination, duration_minutes, image (nullable)                                            |
+| `schedules` | id, route_id (FK), departure_at, price, total_seats, available_seats                                   |
 | `tickets`   | id, user_id (FK), schedule_id (FK), passenger_count, total_price, payment_proof, status, ticket_code (unique, nullable) |
 
 Relasi Eloquent:
@@ -31,7 +31,7 @@ Relasi Eloquent:
 - `Route hasMany Schedule`, `Schedule belongsTo Route`
 - `Schedule hasMany Ticket`, `Ticket belongsTo Schedule`
 
-Status tiket: `pending` → `approved` → `completed`, atau `pending` → `rejected`.
+Status tiket: `pending` → `verified` → `completed`, atau `pending` → `rejected`, atau `pending` → `cancelled` (dibatalkan user).
 
 ## Logika Bisnis
 1. User pesan tiket → server cek kursi cukup → hitung total otomatis → status `pending`.
@@ -49,7 +49,7 @@ Status tiket: `pending` → `approved` → `completed`, atau `pending` → `reje
 git clone https://github.com/stawchew/TR-AST-PW-F.git
 cd TR-AST-PW-F
 
-composer install && composer update
+composer install
 npm install && npm run build
 
 copy .env.example .env
@@ -69,8 +69,7 @@ Buka http://127.0.0.1:8000
 |-------|-------------------|------------|
 | Admin | admin@tiket.test  | password   |
 | User  | budi@tiket.test   | password   |
-
-> Sesuaikan email/password dengan isi `DatabaseSeeder` di repo.
+| User  | sari@tiket.test   | password   |
 
 ## Pembagian Tugas
 | Anggota | Tugas |

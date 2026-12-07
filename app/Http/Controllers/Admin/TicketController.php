@@ -23,7 +23,10 @@ class TicketController extends Controller
                     $q->where('ticket_code', 'like', "%{$s}%")
                       ->orWhereHas('user', fn ($u) => $u
                           ->where('name', 'like', "%{$s}%")
-                          ->orWhere('email', 'like', "%{$s}%"));
+                          ->orWhere('email', 'like', "%{$s}%"))
+                      ->orWhereHas('schedule.route', fn ($r) => $r
+                          ->where('origin', 'like', "%{$s}%")
+                          ->orWhere('destination', 'like', "%{$s}%"));
                 });
             })
             ->latest()
@@ -78,6 +81,17 @@ class TicketController extends Controller
         $ticket->update(['status' => 'rejected']);
 
         return back()->with('success', 'Tiket ditolak.');
+    }
+
+    public function complete(Ticket $ticket)
+    {
+        if ($ticket->status !== 'verified') {
+            return back()->with('error', 'Hanya tiket Verified yang bisa ditandai selesai.');
+        }
+
+        $ticket->update(['status' => 'completed']);
+
+        return back()->with('success', 'Tiket ditandai selesai.');
     }
 
     private function generateTicketCode(): string

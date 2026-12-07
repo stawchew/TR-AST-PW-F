@@ -13,11 +13,11 @@
 
         <form method="GET" class="mb-4 flex flex-wrap gap-2">
             <input type="text" name="search" value="{{ request('search') }}"
-                   placeholder="Cari kode / nama / email"
-                   class="border-gray-300 rounded px-3 py-2 w-64">
-            <select name="status" class="border-gray-300 rounded px-3 py-2">
+                   placeholder="Cari kode / nama / email / kota"
+                   class="border-gray-300 rounded-md shadow-sm w-64">
+            <select name="status" class="border-gray-300 rounded-md shadow-sm">
                 <option value="">Semua status</option>
-                @foreach (['pending', 'verified', 'rejected', 'cancelled'] as $s)
+                @foreach (['pending', 'verified', 'completed', 'rejected', 'cancelled'] as $s)
                     <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
                 @endforeach
             </select>
@@ -32,6 +32,7 @@
                         <th class="p-3">Kode</th>
                         <th class="p-3">User</th>
                         <th class="p-3">Rute</th>
+                        <th class="p-3">Jadwal</th>
                         <th class="p-3">Penumpang</th>
                         <th class="p-3">Total</th>
                         <th class="p-3">Status</th>
@@ -44,12 +45,14 @@
                         <td class="p-3">{{ $t->ticket_code ?? '-' }}</td>
                         <td class="p-3">{{ $t->user->name }}</td>
                         <td class="p-3">{{ $t->schedule->route->origin }} &rarr; {{ $t->schedule->route->destination }}</td>
+                        <td class="p-3">{{ \Carbon\Carbon::parse($t->schedule->departure_at)->format('d M Y, H:i') }}</td>
                         <td class="p-3">{{ $t->passenger_count }}</td>
                         <td class="p-3">Rp {{ number_format($t->total_price, 0, ',', '.') }}</td>
                         <td class="p-3">
                             @php
                                 $color = ['pending'   => 'bg-yellow-100 text-yellow-800',
                                           'verified'  => 'bg-green-100 text-green-800',
+                                          'completed' => 'bg-blue-100 text-blue-800',
                                           'rejected'  => 'bg-red-100 text-red-800',
                                           'cancelled' => 'bg-gray-100 text-gray-800'][$t->status] ?? 'bg-gray-100';
                             @endphp
@@ -60,7 +63,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="p-6 text-center text-gray-500">Tidak ada tiket.</td></tr>
+                    <tr><td colspan="8" class="p-6 text-center text-gray-500">Tidak ada tiket.</td></tr>
                 @endforelse
                 </tbody>
             </table>

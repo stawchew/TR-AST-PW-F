@@ -17,8 +17,8 @@ class DashboardController extends Controller
             'verified'  => $user->tickets()->where('status', 'verified')->count(),
             'rejected'  => $user->tickets()->where('status', 'rejected')->count(),
             'cancelled' => $user->tickets()->where('status', 'cancelled')->count(),
-            // total uang yang sudah terverifikasi (tiket resmi)
-            'spent'     => $user->tickets()->where('status', 'verified')->sum('total_price'),
+            // total uang yang sudah terverifikasi / selesai (tiket resmi)
+            'spent'     => $user->tickets()->whereIn('status', ['verified', 'completed'])->sum('total_price'),
         ];
 
         $latestTickets = $user->tickets()

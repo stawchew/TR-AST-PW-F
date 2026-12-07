@@ -24,26 +24,39 @@
             @if ($ticket->payment_proof)
                 <div>
                     <b>Bukti transfer:</b><br>
-                    <a href="{{ asset('storage/' . $ticket->payment_proof) }}" target="_blank">
-                        <img src="{{ asset('storage/' . $ticket->payment_proof) }}"
-                             class="mt-2 max-h-72 rounded border" alt="Bukti transfer">
-                    </a>
+                    @if (str_ends_with(strtolower($ticket->payment_proof), '.pdf'))
+                        <a href="{{ asset('storage/' . $ticket->payment_proof) }}" target="_blank"
+                           class="inline-block mt-2 text-indigo-600 underline">
+                            Lihat Bukti Transfer (PDF)
+                        </a>
+                    @else
+                        <a href="{{ asset('storage/' . $ticket->payment_proof) }}" target="_blank">
+                            <img src="{{ asset('storage/' . $ticket->payment_proof) }}"
+                                 class="mt-2 max-h-72 rounded border" alt="Bukti transfer">
+                        </a>
+                    @endif
                 </div>
             @endif
         </div>
 
         <div class="mt-4 flex gap-2">
             @if ($ticket->status === 'pending')
-             <form method="POST" action="{{ route('admin.tickets.approve', $ticket) }}"
-                  onsubmit="return confirm('Verifikasi & setujui tiket ini? Kursi akan dikurangi.')">
-                @csrf @method('PATCH')
-                <button class="bg-green-600 text-white px-4 py-2 rounded">Approve & Verifikasi</button>
-            </form>
-            <form method="POST" action="{{ route('admin.tickets.reject', $ticket) }}"
-                  onsubmit="return confirm('Tolak tiket ini?')">
-                @csrf @method('PATCH')
-                <button class="bg-red-600 text-white px-4 py-2 rounded">Reject</button>
-            </form>
+                <form method="POST" action="{{ route('admin.tickets.approve', $ticket) }}"
+                      onsubmit="return confirm('Verifikasi & setujui tiket ini? Kursi akan dikurangi.')">
+                    @csrf @method('PATCH')
+                    <button class="bg-green-600 text-white px-4 py-2 rounded">Approve & Verifikasi</button>
+                </form>
+                <form method="POST" action="{{ route('admin.tickets.reject', $ticket) }}"
+                      onsubmit="return confirm('Tolak tiket ini?')">
+                    @csrf @method('PATCH')
+                    <button class="bg-red-600 text-white px-4 py-2 rounded">Reject</button>
+                </form>
+            @elseif ($ticket->status === 'verified')
+                <form method="POST" action="{{ route('admin.tickets.complete', $ticket) }}"
+                      onsubmit="return confirm('Tandai perjalanan tiket ini sudah selesai?')">
+                    @csrf @method('PATCH')
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded">Tandai Completed</button>
+                </form>
             @endif
 
             <a href="{{ route('admin.tickets.index') }}" class="px-4 py-2 border rounded">Kembali</a>

@@ -4,11 +4,12 @@
     </x-slot>
 
     <div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             @foreach ([
                 ['Total User', $stats['total_users'], 'text-gray-800'],
-                ['Pending', $stats['pending'], 'text-yellow-600'],
+                ['Tiket Pending', $stats['pending'], 'text-yellow-600'],
                 ['Verified', $stats['verified'], 'text-green-600'],
+                ['Tiket Selesai', $stats['completed'], 'text-blue-600'],
                 ['Rejected', $stats['rejected'], 'text-red-600'],
                 ['Pendapatan', 'Rp ' . number_format($stats['revenue'], 0, ',', '.'), 'text-indigo-600'],
             ] as [$label, $value, $color])

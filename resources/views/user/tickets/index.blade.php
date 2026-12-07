@@ -14,7 +14,7 @@
                    placeholder="Cari kota / kode tiket..." class="border-gray-300 rounded-md shadow-sm">
             <select name="status" class="border-gray-300 rounded-md shadow-sm">
                 <option value="">Semua status</option>
-                @foreach (['pending' => 'Pending', 'verified' => 'Terverifikasi', 'rejected' => 'Ditolak', 'cancelled' => 'Dibatalkan'] as $val => $label)
+                @foreach (['pending' => 'Pending', 'verified' => 'Terverifikasi', 'completed' => 'Selesai', 'rejected' => 'Ditolak', 'cancelled' => 'Dibatalkan'] as $val => $label)
                     <option value="{{ $val }}" @selected(request('status') === $val)>{{ $label }}</option>
                 @endforeach
             </select>

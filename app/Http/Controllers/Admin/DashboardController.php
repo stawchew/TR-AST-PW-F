@@ -15,8 +15,9 @@ class DashboardController extends Controller
             'total_users' => User::where('role', 'user')->count(),
             'pending'     => Ticket::where('status', 'pending')->count(),
             'verified'    => Ticket::where('status', 'verified')->count(),
+            'completed'   => Ticket::where('status', 'completed')->count(),
             'rejected'    => Ticket::where('status', 'rejected')->count(),
-            'revenue'     => Ticket::where('status', 'verified')->sum('total_price'),
+            'revenue'     => Ticket::whereIn('status', ['verified', 'completed'])->sum('total_price'),
         ];
 
         // Jadwal kursi menipis (<= 5) dan belum lewat

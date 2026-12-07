@@ -32,11 +32,6 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             @forelse ($schedules as $s)
                 <div class="bg-white rounded-lg shadow overflow-hidden flex flex-col">
-                    @if ($s->route->image)
-                        <img src="{{ asset('storage/' . $s->route->image) }}" class="w-full h-36 object-cover" alt="">
-                    @else
-                        <div class="w-full h-36 bg-gray-200 flex items-center justify-center text-gray-400 text-sm">Tanpa gambar</div>
-                    @endif
                     <div class="p-4 flex-1 flex flex-col gap-1">
                         <div class="font-semibold text-lg">{{ $s->route->origin }} → {{ $s->route->destination }}</div>
                         <div class="text-sm text-gray-600">{{ $s->departure_at->format('D, d M Y • H:i') }}</div>
