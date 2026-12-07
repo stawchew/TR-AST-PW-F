@@ -18,7 +18,7 @@ Route::get('/dashboard', function () {
         : redirect()->route('user.dashboard');
 })->middleware('auth')->name('dashboard');
 
-// Edit profil (semua role)
+// Edit profil 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
